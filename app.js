@@ -133,7 +133,7 @@
   }
 
   function saveAnswers(answers) {
-    localStorage.setItem(storageKey, JSON.stringify(answers));
+
   }
 
   function drawChart(scores) {
@@ -299,7 +299,7 @@
 
   function loadSavedAnswers() {
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      const saved = {};
       setAnswers(saved);
     } catch {
       updateResults();
@@ -321,7 +321,7 @@
   form.addEventListener("change", updateResults);
   document.getElementById("resetDiagnostic").addEventListener("click", () => {
     form.reset();
-    localStorage.removeItem(storageKey);
+
     updateResults();
   });
   document.getElementById("loadSample").addEventListener("click", loadSample);
@@ -332,3 +332,4 @@
   buildQuestions();
   loadSavedAnswers();
 })();
+
